@@ -355,7 +355,7 @@ function CreateNewOrganization() {
 
     var promise = new Promise(function (resolve, reject) {
       form
-        .validateFields(validateFieldList)
+        .validateFields(validateFieldList, { recursive: true })
         .then(async () => {
           const isInvalidLinkedPlace = locationPlace?.validationReport?.hasAllMandatoryFields === false;
 
