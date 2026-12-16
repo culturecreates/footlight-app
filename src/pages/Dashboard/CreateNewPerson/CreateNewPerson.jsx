@@ -314,7 +314,7 @@ function CreateNewPerson() {
     const validateFieldList = getValidateFieldList();
 
     form
-      .validateFields(validateFieldList)
+      .validateFields(validateFieldList, { recursive: true })
       .then(async () => {
         setShowDialog(false);
         var values = form.getFieldsValue(true);
