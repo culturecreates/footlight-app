@@ -21,7 +21,7 @@ export const useValidateOnOpen = ({
     const timer = setTimeout(() => {
       if (hasValidatedOnOpenRef.current) return;
       hasValidatedOnOpenRef.current = true;
-      form.validateFields(validateFieldList).catch((error) => handleValidationError(error));
+      form.validateFields(validateFieldList, { recursive: true }).catch((error) => handleValidationError(error));
     }, 180);
 
     return () => clearTimeout(timer);

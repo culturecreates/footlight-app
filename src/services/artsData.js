@@ -1,6 +1,12 @@
 const baseUrl = import.meta.env.VITE_APP_ARTS_DATA_URI;
 const normalizedBaseUrl = baseUrl?.replace(/\/+$/, '');
-const publicUrl = import.meta.env.VITE_APP_API_URL;
+// Artsdata's servers download the SPARQL and frame files below, so they must be at a
+// public address. Set VITE_APP_ARTS_DATA_QUERY_FILES_URL (for example to the staging
+// admin API) when VITE_APP_API_URL is one Artsdata can't reach, such as localhost.
+const publicUrl = (import.meta.env.VITE_APP_ARTS_DATA_QUERY_FILES_URL || import.meta.env.VITE_APP_API_URL)?.replace(
+  /\/+$/,
+  '',
+);
 
 export async function fetchData(url) {
   const response = await fetch(url);

@@ -1,4 +1,5 @@
 export const urlProtocolCheck = (url) => {
+  url = typeof url === 'string' ? url.trim() : url;
   if (url && url != '') {
     if (url.includes('https://') || url.includes('http://')) return url;
     else return 'https://' + url;
